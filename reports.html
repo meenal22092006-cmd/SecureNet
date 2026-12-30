@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Reports – SecureNet</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body
+  data-page="reports"
+  data-title="Security Reports"
+  data-subtitle="Analytics • Rule Statistics, Policy Coverage &amp; Audits"
+>
+  <div id="page-content">
+    <!-- Report Action Bar -->
+    <div class="toolbar no-print">
+      <div>
+        <h2 style="font-size:19px;font-weight:800;">ACL &amp; Segmentation Analytics Report</h2>
+        <p class="text-sm text-muted">Generated dynamically from live rules and traffic evaluations (<span id="report-generated-at"></span>).</p>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          Refresh
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-json">
+          Export JSON
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-print-report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print Report
+        </button>
+      </div>
+    </div>
+
+    <!-- Executive KPIs -->
+    <section class="grid-4">
+      <div class="card kpi-card">
+        <span class="kpi-label">Posture Score</span>
+        <div class="kpi-value text-cyan" id="rep-score">--%</div>
+        <span class="kpi-meta" id="rep-grade">Evaluating policy...</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Total ACL Hits</span>
+        <div class="kpi-value" id="rep-hits">--</div>
+        <span class="kpi-meta" id="rep-logs-count">-- simulated tests</span>
+      </div>
+      <div class="card kpi-card kpi-deny">
+        <span class="kpi-label">Block Rate</span>
+        <div class="kpi-value text-deny" id="rep-block-rate">--%</div>
+        <span class="kpi-meta" id="rep-blocked-hits">-- blocked hits</span>
+      </div>
+      <div class="card kpi-card kpi-warn">
+        <span class="kpi-label">Unused Active Rules</span>
+        <div class="kpi-value text-warn" id="rep-unused">--</div>
+        <span class="kpi-meta">Rules with 0 hits</span>
+      </div>
+    </section>
+
+    <!-- Charts Grid 1 -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Allow vs. Deny Rules by Department</h3>
+            <p class="card-subtitle">Number of active ACL policies touching each zone (source or destination).</p>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="rep-chart-dept-rules"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Allow Rules</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span>Deny Rules</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">ACL Rule Status Breakdown</h3>
+            <p class="card-subtitle">Distribution of active Allow, active Deny, and disabled rules.</p>
+          </div>
+        </div>
+        <div class="chart-container compact">
+          <canvas id="rep-chart-rule-status"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Allow</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span>Deny</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span>Disabled</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Grid 2 -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Rule Hits by Protocol</h3>
+            <p class="card-subtitle">Most frequently matched protocols and services across the ACL.</p>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="rep-chart-protocols"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Blocked vs. Allowed Trend</h3>
+            <p class="card-subtitle">Cumulative weekly packet verdicts evaluated by the firewall.</p>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="rep-chart-trend"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#22d3ee;"></span>Allowed</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span>Blocked</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4x4 Access Control Matrix -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Department Access Control Matrix</h3>
+          <p class="card-subtitle">Effective policy across HTTPS, SSH, SQL, SMB, DNS &amp; ICMP. Click any cell to test that path live.</p>
+        </div>
+        <span class="badge badge-info">Row → Column</span>
+      </div>
+      <div class="table-wrap" style="border:none;">
+        <table class="matrix-table" id="rep-matrix"></table>
+      </div>
+    </section>
+
+    <!-- Rule Statistics & Hygiene Table -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Rule Utilization &amp; Audit Table</h3>
+          <p class="card-subtitle">Sorted by highest hit count to identify critical policies and unused rules.</p>
+        </div>
+        <a href="acl.html" class="btn btn-secondary btn-sm no-print">Optimize ACL Rules →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rule ID</th>
+              <th>Rule Name</th>
+              <th>Flow</th>
+              <th>Protocol</th>
+              <th>Action</th>
+              <th>Hits</th>
+              <th style="width:180px;">Share of Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rep-rules-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

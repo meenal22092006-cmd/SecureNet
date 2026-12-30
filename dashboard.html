@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – SecureNet</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body
+  data-page="dashboard"
+  data-title="Security Dashboard"
+  data-subtitle="Dashboard • Real-time Network Security Overview"
+>
+  <div id="page-content">
+    <!-- Top Action Bar -->
+    <div class="toolbar">
+      <div>
+        <h2 style="font-size:19px;font-weight:800;">Network Security Posture</h2>
+        <p class="text-sm text-muted">Live metrics calculated from your active ACL rules and simulated packet tests.</p>
+      </div>
+      <div class="btn-group">
+        <a href="acl.html?action=new" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add ACL Rule
+        </a>
+        <a href="traffic.html" class="btn btn-secondary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Run Traffic Test
+        </a>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-summary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Snapshot
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="grid-4" id="dash-kpis">
+      <div class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Security Score</span>
+          <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        </div>
+        <div class="kpi-value text-cyan" id="kpi-score">--%</div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-score-bar" style="width:0%"></div></div>
+        <div class="kpi-meta" id="kpi-score-label">Calculating posture...</div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Active ACL Rules</span>
+          <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        </div>
+        <div class="kpi-value" id="kpi-active-rules">--</div>
+        <div class="kpi-meta" id="kpi-rules-breakdown">-- Allow • -- Deny</div>
+      </div>
+
+      <div class="card kpi-card kpi-deny">
+        <div class="kpi-top">
+          <span class="kpi-label">Blocked Attempts</span>
+          <div class="kpi-icon deny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/></svg></div>
+        </div>
+        <div class="kpi-value text-deny" id="kpi-blocked-hits">--</div>
+        <div class="kpi-meta" id="kpi-block-rate">--% of total ACL hits</div>
+      </div>
+
+      <div class="card kpi-card kpi-allow">
+        <div class="kpi-top">
+          <span class="kpi-label">Allowed Traffic Hits</span>
+          <div class="kpi-icon allow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        </div>
+        <div class="kpi-value text-allow" id="kpi-allowed-hits">--</div>
+        <div class="kpi-meta" id="kpi-segments-meta">4 VLAN segments monitored</div>
+      </div>
+    </section>
+
+    <!-- Primary Charts Row -->
+    <section class="grid-dashboard-main">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">7-Day Traffic Evaluation Trend</h3>
+            <p class="card-subtitle">Allowed vs. blocked packets inspected by the Core Firewall ACL engine.</p>
+          </div>
+          <span class="badge badge-info">Updated Live</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-traffic-trend"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#22d3ee;"></span>Allowed Traffic</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span>Blocked Traffic</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Traffic Verdict Distribution</h3>
+            <p class="card-subtitle">Share of permitted vs. denied ACL rule hits.</p>
+          </div>
+        </div>
+        <div class="chart-container compact">
+          <canvas id="chart-verdict-donut"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Allowed Hits</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span>Blocked Hits</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Department Health & Hits Chart -->
+    <section class="grid-dashboard-main">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Department VLAN Status</h3>
+            <p class="card-subtitle">Click a department to inspect its topology links and active rules.</p>
+          </div>
+          <a href="topology.html" class="btn btn-ghost btn-sm">Open Topology →</a>
+        </div>
+        <div class="grid-2" id="dash-dept-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Rule Hits by Zone</h3>
+            <p class="card-subtitle">Total allow and deny matches involving each department.</p>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-dept-hits"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#38bdf8;"></span>Allow Hits</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span>Deny Hits</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Traffic Events -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Recent Simulated Traffic Events</h3>
+          <p class="card-subtitle">Latest packets evaluated across Admin, HR, IT, Student, and Internet zones.</p>
+        </div>
+        <a href="traffic.html" class="btn btn-secondary btn-sm">View All Logs →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Source</th>
+              <th>Destination</th>
+              <th>Protocol / Port</th>
+              <th>Matched Rule</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="dash-recent-logs"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureNet – Network Segmentation &amp; Access Control</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body
+  data-page="home"
+  data-title="SecureNet Overview"
+  data-subtitle="Home • Network Segmentation &amp; Access Control"
+>
+  <div id="page-content">
+    <!-- Hero Introduction -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          Zero Trust Network Architecture
+        </span>
+        <h1 class="hero-title">
+          SecureNet – <span class="text-gradient">Network Segmentation</span> &amp; Access Control
+        </h1>
+        <p class="hero-desc">
+          An interactive cybersecurity platform demonstrating how VLAN-based <strong>Network Segmentation</strong>
+          and ordered <strong>Access Control Lists (ACLs)</strong> protect sensitive Admin, HR, and IT resources
+          from unauthorized lateral movement by untrusted zones like Student networks.
+        </p>
+        <div class="btn-group mt-2">
+          <a href="dashboard.html" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Open Dashboard
+          </a>
+          <a href="topology.html" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+            Explore Topology
+          </a>
+          <a href="traffic.html" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Simulate Traffic
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Snapshot Panel -->
+      <div class="hero-visual">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-cyan" style="letter-spacing:0.06em;text-transform:uppercase;">Live Policy Snapshot</span>
+          <span class="badge badge-allow">Protected</span>
+        </div>
+        <svg viewBox="0 0 360 175" style="width:100%;height:auto;display:block;" aria-label="Simplified segmented network diagram">
+          <line x1="180" y1="62" x2="55" y2="122" stroke="#3b82f6" stroke-width="2" opacity="0.7" />
+          <line x1="180" y1="62" x2="138" y2="122" stroke="#22d3ee" stroke-width="2" opacity="0.7" />
+          <line x1="180" y1="62" x2="222" y2="122" stroke="#818cf8" stroke-width="2" opacity="0.7" />
+          <line x1="180" y1="62" x2="305" y2="122" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6 4" opacity="0.85" />
+
+          <!-- Core Firewall -->
+          <rect x="115" y="16" width="130" height="46" rx="10" fill="#0f2448" stroke="#22d3ee" stroke-width="2"/>
+          <text x="180" y="37" fill="#f1f5f9" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">Core Firewall / L3</text>
+          <text x="180" y="52" fill="#22d3ee" font-size="9.5" text-anchor="middle" font-family="Consolas, monospace">ACL Enforcement</text>
+
+          <!-- 4 Zones -->
+          <rect x="18" y="122" width="74" height="42" rx="8" fill="#0d1a34" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="55" y="140" fill="#f1f5f9" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">Admin</text>
+          <text x="55" y="155" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="Consolas, monospace">VLAN 10</text>
+
+          <rect x="101" y="122" width="74" height="42" rx="8" fill="#0d1a34" stroke="#22d3ee" stroke-width="1.5"/>
+          <text x="138" y="140" fill="#f1f5f9" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">HR</text>
+          <text x="138" y="155" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="Consolas, monospace">VLAN 20</text>
+
+          <rect x="185" y="122" width="74" height="42" rx="8" fill="#0d1a34" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="222" y="140" fill="#f1f5f9" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">IT</text>
+          <text x="222" y="155" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="Consolas, monospace">VLAN 30</text>
+
+          <rect x="268" y="122" width="74" height="42" rx="8" fill="#0d1a34" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="305" y="140" fill="#f1f5f9" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">Student</text>
+          <text x="305" y="155" fill="#fb7185" font-size="9" text-anchor="middle" font-family="Consolas, monospace">Isolated</text>
+        </svg>
+
+        <div class="hero-stat-row">
+          <div class="mini-stat">
+            <div class="mini-stat-value" id="home-score">--%</div>
+            <div class="mini-stat-label">Security Score</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-value" id="home-rules">--</div>
+            <div class="mini-stat-label">Active ACLs</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-value" id="home-blocked">--</div>
+            <div class="mini-stat-label">Blocked Hits</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Segmentation Matters (Interactive Comparison) -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Why Network Segmentation &amp; ACLs Matter</h2>
+          <p class="card-subtitle">Compare an unprotected flat network with SecureNet’s segmented Zero Trust design.</p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Architecture Comparison Mode">
+          <button type="button" id="cmp-btn-flat" data-mode="flat">Flat Network</button>
+          <button type="button" id="cmp-btn-seg" class="active" data-mode="segmented">Segmented (SecureNet)</button>
+        </div>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="compare-box" id="compare-flat">
+          <div class="flex items-center justify-between">
+            <h3 style="font-size:15px;">Flat Network (No ACLs)</h3>
+            <span class="badge badge-deny">High Risk</span>
+          </div>
+          <ul class="check-list">
+            <li><span class="text-deny">✕</span> Every device on the campus shares one broadcast domain and subnet.</li>
+            <li><span class="text-deny">✕</span> A compromised Student laptop can directly probe Admin SSH and HR Payroll DB.</li>
+            <li><span class="text-deny">✕</span> Ransomware spreads laterally across SMB shares with zero inspection.</li>
+            <li><span class="text-deny">✕</span> No visibility into inter-department traffic or policy violations.</li>
+          </ul>
+        </div>
+        <div class="compare-box active-highlight" id="compare-seg">
+          <div class="flex items-center justify-between">
+            <h3 style="font-size:15px;">Segmented Network (VLAN + ACL)</h3>
+            <span class="badge badge-allow">Zero Trust</span>
+          </div>
+          <ul class="check-list">
+            <li><span class="text-allow">✓</span> Four isolated VLANs (Admin, HR, IT, Student) with dedicated IP subnets.</li>
+            <li><span class="text-allow">✓</span> Ordered ACL rules enforce least-privilege access per protocol and port.</li>
+            <li><span class="text-allow">✓</span> Implicit Deny-All blocks any unauthorized traffic by default.</li>
+            <li><span class="text-allow">✓</span> Complete auditability with hit counters, simulations, and compliance reports.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Segmented Departments -->
+    <section>
+      <div class="flex items-center justify-between mb-3" style="flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="font-size:17px;font-weight:700;">Segmented Network Departments</h2>
+          <p class="text-sm text-muted">Click any department to inspect its VLAN topology and connected ACL rules.</p>
+        </div>
+        <a href="topology.html" class="btn btn-secondary btn-sm">View Full Topology →</a>
+      </div>
+      <div class="grid-4" id="home-dept-cards"></div>
+    </section>
+
+    <!-- Platform Modules Launchpad -->
+    <section>
+      <h2 style="font-size:17px;font-weight:700;margin-bottom:12px;">Explore SecureNet Modules</h2>
+      <div class="grid-3">
+        <a href="dashboard.html" class="card card-interactive" style="color:inherit;">
+          <div class="kpi-icon mb-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+          <h3 style="font-size:15px;margin-bottom:6px;">Security Dashboard</h3>
+          <p class="text-sm text-muted">Monitor posture score, active ACL rules, blocked threats, traffic trends, and recent events at a glance.</p>
+        </a>
+
+        <a href="topology.html" class="card card-interactive" style="color:inherit;">
+          <div class="kpi-icon mb-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></div>
+          <h3 style="font-size:15px;margin-bottom:6px;">Network Topology</h3>
+          <p class="text-sm text-muted">Interactive diagram of Admin, HR, IT, and Student VLANs with live path inspection and blast-radius toggle.</p>
+        </a>
+
+        <a href="acl.html" class="card card-interactive" style="color:inherit;">
+          <div class="kpi-icon mb-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 style="font-size:15px;margin-bottom:6px;">ACL Management</h3>
+          <p class="text-sm text-muted">Create, edit, prioritize, toggle, filter, and export ordered Allow and Deny access control rules.</p>
+        </a>
+
+        <a href="traffic.html" class="card card-interactive" style="color:inherit;">
+          <div class="kpi-icon allow mb-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h3 style="font-size:15px;margin-bottom:6px;">Traffic Testing</h3>
+          <p class="text-sm text-muted">Simulate packets across VLANs with animated firewall inspection and step-by-step rule match tracing.</p>
+        </a>
+
+        <a href="reports.html" class="card card-interactive" style="color:inherit;">
+          <div class="kpi-icon warn mb-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <h3 style="font-size:15px;margin-bottom:6px;">Security Reports</h3>
+          <p class="text-sm text-muted">Analyze rule statistics, interactive charts, 4×4 access matrix, unused rule hygiene, and export CSV/JSON.</p>
+        </a>
+
+        <div class="card" style="background:var(--accent-gradient-soft);border-color:var(--border-strong);display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="badge badge-info mb-2">Guided Demo</span>
+            <h3 style="font-size:15px;margin-bottom:6px;">Try a Blocked Attack</h3>
+            <p class="text-sm text-muted">Jump straight into simulating a Student lab PC attempting unauthorized SSH access into Admin.</p>
+          </div>
+          <a href="traffic.html?src=Student&dst=Admin&proto=SSH&run=1" class="btn btn-primary btn-sm mt-3" style="align-self:flex-start;">
+            Launch Attack Simulation →
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const metrics = SecureNetStore.getMetrics();
+      document.getElementById('home-score').textContent = metrics.securityScore + '%';
+      document.getElementById('home-rules').textContent = metrics.activeRules;
+      document.getElementById('home-blocked').textContent = metrics.blockedHits;
+
+      // Render 4 Department Cards
+      const deptContainer = document.getElementById('home-dept-cards');
+      const rules = SecureNetStore.getRules().filter((r) => r.enabled);
+      deptContainer.innerHTML = SecureNetStore.getDepartments().map((dept) => {
+        const related = rules.filter((r) => r.source === dept.id || r.destination === dept.id).length;
+        const badgeCls = dept.sensitivity === 'Untrusted' ? 'badge-warn' : dept.sensitivity === 'Critical' ? 'badge-info' : 'badge-allow';
+        return `
+          <a href="topology.html?dept=${encodeURIComponent(dept.id)}" class="card card-interactive" style="color:inherit;display:flex;flex-direction:column;gap:10px;">
+            <div class="flex items-center justify-between">
+              ${SecureNetUI.deptBadge(dept.id)}
+              <span class="badge ${badgeCls}">${SecureNetUI.escapeHtml(dept.sensitivity)}</span>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:14.5px;">${SecureNetUI.escapeHtml(dept.fullName)}</div>
+              <div class="mono text-xs text-cyan mt-2">${dept.vlan} • ${dept.subnet}</div>
+            </div>
+            <div class="text-xs text-muted">${SecureNetUI.escapeHtml(dept.description)}</div>
+            <div class="flex items-center justify-between mt-2 text-xs" style="padding-top:10px;border-top:1px solid var(--border-muted);">
+              <span class="text-muted">${related} active ACL rules</span>
+              <span class="text-cyan font-bold">Inspect →</span>
+            </div>
+          </a>`;
+      }).join('');
+
+      // Comparison toggle
+      const btnFlat = document.getElementById('cmp-btn-flat');
+      const btnSeg = document.getElementById('cmp-btn-seg');
+      const boxFlat = document.getElementById('compare-flat');
+      const boxSeg = document.getElementById('compare-seg');
+      function setCompare(mode) {
+        const isFlat = mode === 'flat';
+        btnFlat.classList.toggle('active', isFlat);
+        btnSeg.classList.toggle('active', !isFlat);
+        boxFlat.classList.toggle('danger-highlight', isFlat);
+        boxSeg.classList.toggle('active-highlight', !isFlat);
+      }
+      btnFlat.addEventListener('click', () => setCompare('flat'));
+      btnSeg.addEventListener('click', () => setCompare('segmented'));
+    });
+  </script>
+</body>
+</html>
